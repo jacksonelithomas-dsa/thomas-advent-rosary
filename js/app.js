@@ -348,7 +348,7 @@ function viewMe(sz) {
     <div class="row" style="margin-top:14px"><button class="btn sm" data-act="sample">Fill in sample family data</button><button class="btn sm" data-act="reset">Erase all data</button></div>
     <label class="f" for="newcode">Make a passcode hash</label><div class="row"><input type="text" id="newcode" placeholder="new passcode" style="max-width:220px"><button class="btn sm" data-act="hash">Make hash</button></div>
     <p class="tiny" id="hashout" style="word-break:break-all"></p></section>` : ""}
-  <p class="tiny muted" style="text-align:center">Data: ${store.kind === "firebase" ? "shared with the family (Firebase)" : "this device only"}</p>`;
+  <p class="tiny muted" style="text-align:center">Data: ${store.kind === "firebase" ? "shared with the family (Firebase)" : store.failed ? "NOT connected, saved on this phone only" : "this device only"}</p>`;
 }
 
 function gcalLink(hm, sz) {
@@ -501,7 +501,10 @@ function render() {
   if (h.startsWith("saint-")) { html = viewSaint(sz, h.slice(6)); tab = "saints"; }
   else html = ({ today: viewToday, family: viewFamily, puzzles: viewPuzzles, saints: viewSaints, me: viewMe }[h] || viewToday)(sz);
   const y = scrollY;
-  app.innerHTML = `<main class="wrap">${html}</main>
+  const warn = store.failed ? `<div class="note" role="alert" style="background:rgba(224,122,122,.14);border-color:rgba(224,122,122,.55);margin-top:12px">
+    <div style="flex:1"><b>Not connected to the family.</b> Check-ins on this phone aren't being shared right now. Check your internet connection and try again.<div class="tiny muted">${esc(store.failed)}</div></div>
+    <button class="btn sm" data-act="retry">Try again</button></div>` : "";
+  app.innerHTML = `<main class="wrap">${warn}${html}</main>
     <nav class="tabs" aria-label="Sections"><div>${[["today", "Today"], ["family", "Family"], ["puzzles", "Puzzles"], ["saints", "Saints"], ["me", "Me"]].map(([k, l]) => `<a href="#${k}" class="${tab === k || (k === "today" && !["family", "puzzles", "saints", "me"].includes(tab)) ? "on" : ""}">${ICONS[k]}${l}</a>`).join("")}</div></nav>`;
   if (ui.keepScroll) scrollTo(0, y); ui.keepScroll = false;
 }
@@ -544,6 +547,7 @@ app.addEventListener("click", async (e) => {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([icsFile(t, sz)], { type: "text/calendar" })); a.download = "rosary-reminder.ics"; a.click();
     $("#icsnote").textContent = "If nothing downloaded, use the Google Calendar button, or open this site in Safari or Chrome.";
   }
+  else if (d.act === "retry") location.reload();
   else if (d.act === "realdate") { storage.del(K.date); render(); }
   else if (d.act === "sample") { await fillSample(sz); toast("Sample data added."); }
   else if (d.act === "reset") { if (b.dataset.sure) { await store.replaceAll(null); storage.del(K.me); render(); } else { b.dataset.sure = 1; b.textContent = "Tap again to erase everything"; } }

@@ -91,8 +91,14 @@ class FirebaseStore {
 
 export async function openStore() {
   if (FIREBASE_CONFIG) {
-    try { const s = new FirebaseStore(FIREBASE_CONFIG); await s.load(); return s; }
-    catch (e) { console.error("Firebase failed, using this device only", e); }
+    try {
+      const s = new FirebaseStore(FIREBASE_CONFIG);
+      await Promise.race([s.load(), new Promise((_, no) => setTimeout(() => no(new Error("timed out")), 20000))]);
+      return s;
+    } catch (e) {
+      console.error("Firebase failed, using this device only", e);
+      const s = new LocalStore(); await s.load(); s.failed = e.code || e.message || "unknown error"; return s;
+    }
   }
   const s = new LocalStore(); await s.load(); return s;
 }
