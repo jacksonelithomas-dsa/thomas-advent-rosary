@@ -9,17 +9,16 @@ export const FAMILY_NAME = "Thomas Family";
 // (until they do, their mascot is their Guardian Angel).
 export const MEMBERS = [
   { id: "chad",    name: "Chad",    saint: "michael" },
-  { id: "rebecca", name: "Rebecca", saint: null },
+  { id: "rebecca", name: "Rebecca", saint: "cecilia" },
   { id: "jackson", name: "Jackson", saint: "vitus" },
   { id: "addie",   name: "Addie",   saint: "gemma" },
   { id: "ava",     name: "Ava",     saint: null },
 ];
 
-// SHA-256 of the lowercase family passcode. The test passcode is "advent".
-// To change it, open the site, go to Settings → "Make a passcode hash",
-// and paste the result here.
+// SHA-256 of the lowercase family passcode (capital letters don't matter when typing it).
+// To change it, ask Claude, or compute the SHA-256 of the new lowercase passcode.
 export const PASSCODE_SHA256 =
-  "80c8a5498a7ed3774350fc393b5ef4bf08307d457044b98ae927619a231d2eef";
+  "7618e15f6474bafd8f57e45f5b9b50259611b11078695107dc119c1805155285";
 
 // Firebase: leave as null to keep everything on this one device (test mode).
 // When you are ready to share progress across phones, paste the config

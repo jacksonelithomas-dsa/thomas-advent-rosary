@@ -75,8 +75,9 @@ export const SAINTS = {
     feast: "June 15",
     lived: "c. 290 – c. 303, Sicily and southern Italy",
     image: "img/puzzles/vitus.jpg",
-    mascot: { kind: "boy", skin: "#e8b98f", hair: "#5a3a1e", robe: "#b8323a", trim: "#e9c46a", prop: "rooster" },
+    mascot: { kind: "boy", skin: "#e8b98f", hair: "#5a3a1e", robe: "#b8323a", trim: "#e9c46a", prop: "rooster", pet: "dog" },
     voice: [
+      "Say hi to my dog! I'm the patron of dogs, so he comes everywhere. Now, rosary time.",
       "I'm the patron saint against oversleeping. So, are you awake? Good. Rosary time.",
       "I was about twelve when I stood up to an emperor. You can stand up to the couch.",
       "My rooster says it's time to pray. He's very insistent.",
@@ -476,6 +477,66 @@ export const SAINTS = {
     },
   },
 
+  // ─────────────────────────────────────────────── St. Cecilia
+  cecilia: {
+    name: "St. Cecilia",
+    short: "St. Cecilia",
+    tagline: "Virgin martyr of Rome, patron of music",
+    feast: "November 22",
+    lived: "3rd century (traditionally c. 200 – c. 230), Rome",
+    image: "img/puzzles/cecilia.jpg",
+    mascot: { kind: "girl", skin: "#f3d2b3", hair: "#8a4a24", robe: "#2f7a6b", trim: "#e9c46a", prop: "violin", crown: true },
+    voice: [
+      "While the music played, I sang to God in my heart. Let's sing Him fifty Hail Marys.",
+      "My guardian angel crowned me with roses. Let's give Our Lady a crown of roses too. That's what \"rosary\" means!",
+      "Patron of musicians here. The rosary has a rhythm. Find it and let it carry you.",
+      "Arise, soldier of Christ! Put on the armour of light. And maybe some slippers.",
+    ],
+    story: [
+      "Cecilia is one of the most beloved martyrs of the early Roman Church, though most of what we know comes from her Acts, a story written down in the 5th century that mixes history with legend. What is certain is that a Roman martyr named Cecilia was honored very early, that a church was built on the site of her house in the Trastevere neighborhood, and that she was buried in the Catacomb of St. Callixtus near the tombs of the popes.",
+      "According to her Acts, Cecilia was a young Christian noblewoman who had secretly promised her life to God. Her parents arranged her marriage to a pagan nobleman named Valerian. At the wedding, as the musicians played, she \"sang in her heart to the Lord alone,\" praying that she would stay pure. This line is why she became the patron of music.",
+      "On their wedding night she told Valerian that an angel of God watched over her and would protect her. He said he would believe if he could see the angel. She sent him to Pope Urban, who was hiding in the catacombs, and Valerian was baptized. When he returned, he found an angel beside Cecilia, holding two crowns of roses and lilies, which the angel placed on their heads.",
+      "Valerian's brother Tiburtius was converted too. The two brothers spent their days burying the bodies of martyrs, which was forbidden, until they were arrested and executed. Cecilia buried them, and was arrested in turn.",
+      "She was condemned to be suffocated in the steam bath of her own house, but after a day and a night in the heat she was unharmed. A soldier was sent to behead her. Roman law allowed only three blows, and after three strokes she was still alive. She lived for three more days, encouraging the Christians who came to her, giving everything she owned to the poor, and asking that her house be made into a church.",
+      "She is named in the Roman Canon (Eucharistic Prayer I) with the other great early women martyrs: Felicity, Perpetua, Agatha, Lucy, Agnes, and Anastasia. Her name has been said at Mass for some 1,500 years.",
+    ],
+    miracles: [
+      { title: "The angel and the crowns", legend: true, text: "After his baptism, Valerian came home to find an angel standing beside Cecilia with two crowns, one of roses and one of lilies, which he set on their heads. He promised Valerian any request, and Valerian asked for his brother's conversion, which happened soon after." },
+      { title: "Unharmed in the bath", legend: true, text: "Condemned to die by suffocation in the superheated bathroom (the caldarium) of her house, she stayed there a day and a night and came out without even breaking a sweat, according to her Acts." },
+      { title: "Three days after three blows", legend: true, text: "The executioner struck her neck three times but could not take her life. She lived three more days, long enough to give her goods to the poor and give her house to the Church, as she had asked." },
+      { title: "Pope Paschal's vision (821)", legend: true, text: "Pope St. Paschal I wanted to move her relics into the city but could not find her grave. He said Cecilia appeared to him in a dream and told him where she lay. He found her in the Catacomb of St. Callixtus, wrapped in a gold-embroidered robe, and moved her to her church in Trastevere." },
+      { title: "Found incorrupt (1599)", text: "During repairs to her church, Cardinal Paolo Sfondrato opened her tomb and reported that her body was intact, lying on its side with her face turned down. The sculptor Stefano Maderno, who said he saw her, carved the famous statue of her lying exactly that way. It is still under the altar of Santa Cecilia in Trastevere." },
+    ],
+    patronage: ["Musicians, singers, and composers", "Church music and choirs", "Organ builders and instrument makers", "Poets", "The deaf (she 'heard' God's music in her heart)", "Rome"],
+    facts: [
+      "Her feast is November 22, and many choirs and orchestras hold concerts on or near that day.",
+      "Stefano Maderno's statue shows her lying as she was found in 1599. Look closely at her hands: three fingers are extended on one and one finger on the other, a silent profession of faith in the Trinity and in one God.",
+      "Her church in Rome, Santa Cecilia in Trastevere, is built over the remains of a Roman house. Visitors can go down and see the excavations, including the old bath area.",
+      "One of the world's oldest musical institutions, the Accademia Nazionale di Santa Cecilia in Rome (founded 1585), is named after her.",
+      "Purcell (1692) and Handel (1739) both wrote famous odes for St. Cecilia's Day, and Benjamin Britten, who was born on her feast day, wrote a Hymn to St. Cecilia.",
+      "The 19th-century Cecilian Movement, which revived Gregorian chant and sacred polyphony in Catholic churches, took her name.",
+      "She is often painted with an organ, a violin, or a harp, and with a crown of roses, from the story of the angel.",
+      "The word \"rosary\" comes from the Latin rosarium, a rose garden or crown of roses. Cecilia's crown of roses makes her a fitting rosary patron.",
+    ],
+    quotes: [
+      { text: "While the instruments played, Cecilia sang in her heart to the Lord alone: \"May my heart and my body be kept spotless, that I may not be put to shame.\"", src: "Antiphon from the Divine Office for her feast (Cantantibus organis)" },
+      { text: "Arise, soldiers of Christ, cast away the works of darkness and put on the armour of light.", src: "Her words to Valerian and Tiburtius, from her Acts", attributed: true },
+      { text: "I have an angel who loves me, who guards my body with great care.", src: "Her words to Valerian on their wedding night, from her Acts", attributed: true },
+    ],
+    prayer: {
+      title: "Prayer to St. Cecilia",
+      composed: true,
+      text: "St. Cecilia, while the music played at your wedding, you sang in your heart to God alone. Teach me to keep God at the center of my heart in the middle of noise, busyness, and celebration. You trusted your guardian angel and led others to Christ by your courage and gentleness. Pray for all musicians and singers, and for everyone who leads us in praising God. Help me to make my whole life a song of praise. Amen.",
+    },
+    novena: {
+      title: "Novena to St. Cecilia",
+      when: "Traditionally November 13–21, before her feast, or any nine days.",
+      how: "Each day, pray the prayer below, then an Our Father, a Hail Mary, and a Glory Be. Many people also listen to or sing a hymn each day.",
+      composed: true,
+      text: "Glorious St. Cecilia, you gave your heart to God from your youth and kept faith through every danger, even unto death. Your angel crowned you with roses, and the Church still sings your praise. I come to you with confidence and ask you to bring my request before the Lord: (mention your request). Obtain for me a pure heart, a brave faith, and a voice that praises God in good times and bad. St. Cecilia, pray for us. Amen.",
+    },
+  },
+
   // ─────────────────────────────────────────────── Guardian Angel (default)
   angel: {
     name: "Your Guardian Angel",
@@ -529,7 +590,7 @@ export const SAINTS = {
 };
 
 // Saints a family member can choose in the app (in this order).
-export const SAINT_CHOICES = ["michael", "vitus", "gemma", "rafqa", "teresa", "therese", "joseph", "joan"];
+export const SAINT_CHOICES = ["michael", "vitus", "gemma", "cecilia", "rafqa", "teresa", "therese", "joseph", "joan"];
 
 export const saintOf = (id) => SAINTS[id] || SAINTS.angel;
 

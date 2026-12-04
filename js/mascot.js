@@ -106,6 +106,10 @@ export function mascotSVG(m, mood = "happy", size = 120) {
       <rect x="0" y="0" width="3" height="68" fill="#6b4a2b"/>
       <path d="M3 2 L30 6 L26 14 L30 22 L3 20 Z" fill="#f8f4ea" stroke="#d9cdb8"/>
       <path d="M10 9 h10 M15 6 v10" stroke="${T}" stroke-width="2"/></g>`,
+    violin: `<g transform="translate(${cheer ? 84 : 70} ${cheer ? 38 : 96}) rotate(${cheer ? 15 : -25})">
+      <path d="M10 0 h4 v10 C22 12 22 20 16 22 C22 24 22 34 12 36 C2 34 2 24 8 22 C2 20 2 12 10 10 Z" fill="#b5651d" stroke="#6b3a10"/>
+      <rect x="10.5" y="-10" width="3" height="12" fill="#3b2a1a"/><path d="M11 18 h2 M11 26 h2" stroke="#3b2a1a" stroke-width="1.5"/>
+      <path d="M-8 6 L30 30" stroke="#d9cdb8" stroke-width="1.6"/></g>`,
     star: `<g transform="translate(${cheer ? 92 : 80} ${cheer ? 40 : 104})"><path d="M8 0 L10.4 5.6 L16 6 L11.6 9.8 L13 16 L8 12.6 L3 16 L4.4 9.8 L0 6 L5.6 5.6 Z" fill="${T}"/></g>`,
   };
 
@@ -115,9 +119,21 @@ export function mascotSVG(m, mood = "happy", size = 120) {
     ${wings}${back}${body}${sash}${arm(-1)}${arm(1)}
     <circle cx="60" cy="58" r="23" fill="${S}"/>
     ${front}
+    ${m.crown ? `<g>${[38, 46, 54, 62, 70, 78].map((x, i) => `<circle cx="${x + 2}" cy="${38 - Math.sin((i / 5) * Math.PI) * 5}" r="4.2" fill="${i % 2 ? "#f6efe2" : "#e5627a"}" stroke="${i % 2 ? "#d9cdb8" : "#b83250"}" stroke-width="1"/>`).join("")}</g>` : ""}
     ${eyes}
     <circle cx="46" cy="67" r="4" fill="#f08a8a" opacity=".45"/><circle cx="74" cy="67" r="4" fill="#f08a8a" opacity=".45"/>
     ${mouth}
     ${props[m.prop] || ""}
+    ${m.pet === "dog" ? `<g transform="translate(4 ${cheer ? 102 : 104}) scale(1.05)">
+      <path d="M30 34 C36 30 38 22 34 18" stroke="#a8692f" stroke-width="4" stroke-linecap="round" fill="none" class="${cheer ? "wag" : ""}"/>
+      <ellipse cx="22" cy="28" rx="13" ry="9" fill="#c98b4a"/>
+      <ellipse cx="14" cy="34" rx="4" ry="3" fill="#c98b4a"/><ellipse cx="28" cy="35" rx="4" ry="3" fill="#c98b4a"/>
+      <circle cx="12" cy="14" r="10" fill="#c98b4a"/>
+      <path d="M5 8 C0 10 0 22 5 24 C8 20 8 12 5 8 Z" fill="#7a4a22"/>
+      <path d="M18 6 C24 6 26 16 21 20 C19 16 18 10 18 6 Z" fill="#7a4a22"/>
+      <ellipse cx="7" cy="18" rx="5" ry="4" fill="#f1d3ad"/><circle cx="4.5" cy="16.5" r="2" fill="#2a1d1a"/>
+      ${mood === "happy" || cheer ? `<path d="M9 12 Q11 10 13 12" stroke="#2a1d1a" stroke-width="1.6" fill="none" stroke-linecap="round"/>` : `<circle cx="11" cy="12" r="1.6" fill="#2a1d1a"/>`}
+      ${cheer ? `<path d="M6 22 q1 4 3 0" fill="#e5627a"/>` : ""}
+      <path d="M5 23 Q14 27 21 21" stroke="#c8323f" stroke-width="2.4" fill="none"/></g>` : ""}
   </svg>`;
 }

@@ -236,6 +236,8 @@ input[type=text], input[type=time], input[type=date], input[type=password] { wid
 .confetti i { position: absolute; top: -10px; width: 8px; height: 14px; border-radius: 2px; animation: fall 2.6s linear forwards; }
 @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
 
+.wag { animation: wag .5s ease-in-out 6; transform-origin: 30px 34px; transform-box: view-box; }
+@keyframes wag { 50% { transform: rotate(-25deg) } }
 .flame { animation: flicker 2.4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
 @keyframes flicker { 0%, 100% { transform: scale(1, 1) } 50% { transform: scale(.92, 1.08) } }
 
