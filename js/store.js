@@ -67,14 +67,18 @@ class FirebaseStore {
     const fs = await import(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore.js`);
     const auth = await import(`https://www.gstatic.com/firebasejs/${v}/firebase-auth.js`);
     this.fs = fs;
+    this.step = "signing in";
     const fa = app.initializeApp(this.cfg);
     await auth.signInAnonymously(auth.getAuth(fa));
+    this.step = "signed in, opening database";
     this.db = fs.getFirestore(fa);
     this.ref = fs.doc(this.db, FAMILY_DOC);
+    this.step = "signed in, reading database";
     const snap = await fs.getDoc(this.ref);
     if (!snap.exists()) await fs.setDoc(this.ref, empty());
-    await new Promise((resolve) => {
-      fs.onSnapshot(this.ref, (d) => { this.state = normalize(d.data()); this.emit(); resolve(); });
+    this.step = "database opened, listening";
+    await new Promise((resolve, reject) => {
+      fs.onSnapshot(this.ref, (d) => { this.state = normalize(d.data()); this.emit(); resolve(); }, reject);
     });
   }
   emit() { this.subs.forEach((f) => f(this.state)); }
@@ -93,7 +97,7 @@ export async function openStore() {
   if (FIREBASE_CONFIG) {
     try {
       const s = new FirebaseStore(FIREBASE_CONFIG);
-      await Promise.race([s.load(), new Promise((_, no) => setTimeout(() => no(new Error("timed out")), 20000))]);
+      await Promise.race([s.load(), new Promise((_, no) => setTimeout(() => no(new Error(`database didn't answer (${s.step || "starting"})`)), 15000))]);
       return s;
     } catch (e) {
       console.error("Firebase failed, using this device only", e);

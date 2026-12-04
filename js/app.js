@@ -493,6 +493,7 @@ function seasonColor(sz) {
 function render() {
   setSeasonRobe(ROBES[seasonColor(season())]);
   if (storage.get(K.unlocked) !== PASSCODE_SHA256) return gatePass();
+  if (!store) { app.innerHTML = `<div class="gate"><div class="box">${wreath(1)}<p class="muted">Connecting to the family…</p></div></div>`; return; }
   me = storage.get(K.me);
   if (!memberById[me]) return gateWho();
   if (!S.members[me].setupDone) return gateSetup();
@@ -579,8 +580,8 @@ async function fillSample(sz) {
 
 // ───────────────────────────────────────────── start
 (async () => {
-  app.innerHTML = `<div class="gate"><div class="box">${wreath(0)}<p class="muted">Lighting the candles…</p></div></div>`;
-  store = await openStore(); S = store.state;
+  render(); // the passcode screen doesn't need the database, so show it straight away
+  const st = await openStore(); S = st.state; store = st;
   store.subscribe((s) => { S = s; ui.keepScroll = true; if (!document.querySelector(".modal")) render(); });
   render();
 })();
