@@ -20,10 +20,17 @@ export const MEMBERS = [
 export const PASSCODE_SHA256 =
   "7618e15f6474bafd8f57e45f5b9b50259611b11078695107dc119c1805155285";
 
-// Firebase: leave as null to keep everything on this one device (test mode).
-// When you are ready to share progress across phones, paste the config
-// object from the Firebase console here (see README.md, step 3).
-export const FIREBASE_CONFIG = null;
+// Firebase: the shared database that lets every phone see everyone's progress.
+// These values are public identifiers, not secrets; access is controlled by the
+// Firestore rules in the Firebase console. Set to null to keep data on each device.
+export const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB11fYs31pym76eevPg4niM2TsshwY9HqE",
+  authDomain: "thomas-advent-rosary.firebaseapp.com",
+  projectId: "thomas-advent-rosary",
+  storageBucket: "thomas-advent-rosary.firebasestorage.app",
+  messagingSenderId: "868088063588",
+  appId: "1:868088063588:web:1e64a25e677055e44c2171",
+};
 
 // Which Firestore document holds the family's data.
 export const FAMILY_DOC = "families/thomas";
