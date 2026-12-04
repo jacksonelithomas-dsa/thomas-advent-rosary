@@ -12,7 +12,7 @@ export const MEMBERS = [
   { id: "rebecca", name: "Rebecca", saint: "cecilia" },
   { id: "jackson", name: "Jackson", saint: "vitus" },
   { id: "addie",   name: "Addie",   saint: "gemma" },
-  { id: "ava",     name: "Ava",     saint: null },
+  { id: "ava",     name: "Ava",     saint: "christina" },
 ];
 
 // SHA-256 of the lowercase family passcode (capital letters don't matter when typing it).

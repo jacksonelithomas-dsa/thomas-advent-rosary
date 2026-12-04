@@ -537,6 +537,66 @@ export const SAINTS = {
     },
   },
 
+  // ─────────────────────────────────────────────── St. Christina of Bolsena
+  christina: {
+    name: "St. Christina of Bolsena",
+    short: "St. Christina",
+    tagline: "Young martyr who could not be drowned",
+    feast: "July 24",
+    lived: "3rd century, Bolsena, Italy (Eastern Christians remember her as Christina of Tyre)",
+    image: "img/puzzles/christina.jpg",
+    mascot: { kind: "girl", skin: "#f3d2b3", hair: "#d9a441", robe: "#3d7fc4", trim: "#e9c46a", prop: "arrows", pet: "millstone" },
+    voice: [
+      "They tied a millstone to me and threw me in a lake. I floated. You can definitely get through five decades.",
+      "My father locked me in a tower full of idols. I prayed anyway. Nothing can lock out prayer.",
+      "Every Hail Mary is a little act of courage. Let's be brave together.",
+      "The miracle of Bolsena happened at my church: Jesus really present in the Eucharist. Bring Him your rosary today.",
+    ],
+    story: [
+      "Christina is one of the early virgin martyrs, honored since ancient times. Most of her story comes from legend, but her cult is very old: the catacombs of Santa Cristina in Bolsena, Italy, date from the 4th century, and a basilica stands over her tomb. Eastern Christians honor her as the Great Martyr Christina of Tyre.",
+      "According to tradition, she was the daughter of Urbanus, a wealthy pagan magistrate. To keep her away from Christians, her father shut her in a tower with gold and silver statues of the pagan gods, wanting her to serve as their priestess. Instead she came to believe in Christ, and was secretly taught and baptized.",
+      "One day she smashed her father's gold and silver idols and gave the pieces to the poor. Her furious father had her beaten and imprisoned, and when that did not change her mind, he had her thrown into Lake Bolsena with a heavy millstone tied around her neck.",
+      "The millstone did not sink. Tradition says angels held her up and she floated back to shore, standing on the stone. Her father died soon after. The judges who followed him tried again and again: a fiery furnace, from which she walked out unharmed after five days; poisonous snakes, which would not bite her; and even cutting out her tongue, after which she still spoke clearly.",
+      "Finally she was shot with arrows and died, still very young. The arrows and the millstone became her symbols in art.",
+      "Her shrine at Bolsena later became famous for another reason. In 1263, a priest saying Mass over her tomb saw the Host bleed onto the altar cloth. Pope Urban IV, nearby in Orvieto, had the cloth brought to him, and the next year he extended the feast of Corpus Christi to the whole Church.",
+    ],
+    miracles: [
+      { title: "The floating millstone", legend: true, text: "Thrown into Lake Bolsena tied to a millstone, she floated instead of sinking, held up by angels, and came ashore standing on the stone. A stone said to bear her footprints is kept at the Basilica of Santa Cristina in Bolsena, in the \"Altar of the Footprints.\"" },
+      { title: "Unharmed in the furnace", legend: true, text: "Like the three young men in the Book of Daniel, she was shut in a burning furnace and walked out unharmed after five days, singing God's praises." },
+      { title: "The snakes that would not bite", legend: true, text: "Venomous snakes were set on her. Instead of biting her, they curled at her feet." },
+      { title: "Speaking without a tongue", legend: true, text: "When her tongue was cut out to silence her, she kept on speaking and praising God." },
+      { title: "The Eucharistic Miracle of Bolsena (1263)", text: "A priest from Bohemia, Peter of Prague, who struggled to believe that Jesus is truly present in the Eucharist, was celebrating Mass at St. Christina's tomb. At the consecration, the Host began to bleed onto the corporal (altar cloth). The cloth is still kept in Orvieto Cathedral, and Raphael painted the scene in the Vatican (\"The Mass at Bolsena\")." },
+    ],
+    patronage: ["Millers (from her millstone)", "Archers", "Swimmers and people on the water", "Bolsena, Italy", "Palermo, Sicily (one of its historic patronesses)", "Young people standing firm in their faith"],
+    facts: [
+      "Her feast is July 24. Every year Bolsena celebrates with the \"Misteri di Santa Cristina,\" living tableaux of the scenes of her martyrdom staged in the town's squares.",
+      "The Eucharistic Miracle at her church in 1263 is linked to the feast of Corpus Christi, which Pope Urban IV extended to the whole Church in 1264.",
+      "St. Thomas Aquinas wrote the hymns for the new feast of Corpus Christi, including \"Tantum Ergo\" and \"Panis Angelicus,\" still sung at Benediction today.",
+      "Raphael's fresco \"The Mass at Bolsena\" (1512) is in the Stanza di Eliodoro in the Vatican Museums.",
+      "The catacombs under her basilica are among the few catacombs outside Rome, and they date to the 4th century.",
+      "Her relics were taken to Palermo in the 12th century, and she was one of the city's four patronesses before St. Rosalia.",
+      "In Eastern Orthodox and Eastern Catholic churches she is called a \"Great Martyr,\" a title given to only a handful of saints.",
+      "The name Christina means \"follower of Christ.\"",
+    ],
+    quotes: [
+      { text: "I am a Christian, and I will not offer sacrifice to idols that cannot see, hear, or move.", src: "Her answer to her father, from her legend", attributed: true },
+      { text: "When thou shalt pass through the waters, I will be with thee, and the rivers shall not cover thee: when thou shalt walk in the fire, thou shalt not be burned.", src: "Isaiah 43:2, a verse often linked with her story" },
+      { text: "Is it not you yourself who called me Christina? I bear the name of Christ.", src: "From her legend", attributed: true },
+    ],
+    prayer: {
+      title: "Prayer to St. Christina",
+      composed: true,
+      text: "St. Christina, you were young when you chose Christ over everything your father offered you, and nothing could make you deny Him: not prison, not water, not fire. Pray for me and for all young people, that we may be brave about our faith, generous to the poor, and faithful when it is hard. Through your intercession, may I love Jesus truly present in the Eucharist, as He showed Himself at your shrine. Amen.",
+    },
+    novena: {
+      title: "Novena to St. Christina",
+      when: "Traditionally July 15–23, before her feast, or any nine days.",
+      how: "Each day, pray the prayer below, then an Our Father, a Hail Mary, and a Glory Be.",
+      composed: true,
+      text: "Glorious St. Christina, God protected you in the deep water and in the fire, and gave you the strength to stay faithful to the end. I come to you with confidence and ask you to bring my need before the Lord: (mention your request). Help me also to stay steady when I am pressured to give up what is right, and to treasure Jesus in the Holy Eucharist. St. Christina, pray for us. Amen.",
+    },
+  },
+
   // ─────────────────────────────────────────────── Guardian Angel (default)
   angel: {
     name: "Your Guardian Angel",
@@ -590,7 +650,7 @@ export const SAINTS = {
 };
 
 // Saints a family member can choose in the app (in this order).
-export const SAINT_CHOICES = ["michael", "vitus", "gemma", "cecilia", "rafqa", "teresa", "therese", "joseph", "joan"];
+export const SAINT_CHOICES = ["michael", "vitus", "gemma", "cecilia", "christina", "rafqa", "teresa", "therese", "joseph", "joan"];
 
 export const saintOf = (id) => SAINTS[id] || SAINTS.angel;
 

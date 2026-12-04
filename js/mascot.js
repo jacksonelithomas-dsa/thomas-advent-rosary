@@ -110,6 +110,9 @@ export function mascotSVG(m, mood = "happy", size = 120) {
       <path d="M10 0 h4 v10 C22 12 22 20 16 22 C22 24 22 34 12 36 C2 34 2 24 8 22 C2 20 2 12 10 10 Z" fill="#b5651d" stroke="#6b3a10"/>
       <rect x="10.5" y="-10" width="3" height="12" fill="#3b2a1a"/><path d="M11 18 h2 M11 26 h2" stroke="#3b2a1a" stroke-width="1.5"/>
       <path d="M-8 6 L30 30" stroke="#d9cdb8" stroke-width="1.6"/></g>`,
+    arrows: `<g transform="translate(${cheer ? 88 : 74} ${cheer ? 24 : 84}) rotate(${cheer ? 12 : 20})">
+      ${[0, 7].map((x) => `<path d="M${x} 0 L${x} 44" stroke="#6b4a2b" stroke-width="2"/><path d="M${x - 3} 6 L${x} -2 L${x + 3} 6 Z" fill="#aeb8c2"/>
+        <path d="M${x} 40 l-4 6 M${x} 40 l4 6 M${x} 36 l-4 6 M${x} 36 l4 6" stroke="#f6efe2" stroke-width="1.6"/>`).join("")}</g>`,
     star: `<g transform="translate(${cheer ? 92 : 80} ${cheer ? 40 : 104})"><path d="M8 0 L10.4 5.6 L16 6 L11.6 9.8 L13 16 L8 12.6 L3 16 L4.4 9.8 L0 6 L5.6 5.6 Z" fill="${T}"/></g>`,
   };
 
@@ -124,6 +127,10 @@ export function mascotSVG(m, mood = "happy", size = 120) {
     <circle cx="46" cy="67" r="4" fill="#f08a8a" opacity=".45"/><circle cx="74" cy="67" r="4" fill="#f08a8a" opacity=".45"/>
     ${mouth}
     ${props[m.prop] || ""}
+    ${m.pet === "millstone" ? `<g transform="translate(4 ${cheer ? 106 : 108})">
+      <ellipse cx="17" cy="20" rx="17" ry="6" fill="#6f6a73"/><ellipse cx="17" cy="16" rx="17" ry="6" fill="#9a949e" stroke="#6f6a73"/>
+      <ellipse cx="17" cy="16" rx="4" ry="1.6" fill="#4a454e"/><path d="M5 14 q12 -4 24 0" stroke="#b9b3bd" stroke-width="1" fill="none"/>
+      <path d="M2 23 q6 -3 12 0 t12 0 t10 0" stroke="#6fb7d6" stroke-width="2" fill="none" opacity=".8"/></g>` : ""}
     ${m.pet === "dog" ? `<g transform="translate(4 ${cheer ? 102 : 104}) scale(1.05)">
       <path d="M30 34 C36 30 38 22 34 18" stroke="#a8692f" stroke-width="4" stroke-linecap="round" fill="none" class="${cheer ? "wag" : ""}"/>
       <ellipse cx="22" cy="28" rx="13" ry="9" fill="#c98b4a"/>

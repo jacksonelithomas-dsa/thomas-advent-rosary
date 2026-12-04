@@ -74,6 +74,13 @@ export const IMAGES = {
   "credit": "Guido Reni, St. Cecilia (1606). Norton Simon Museum. Public domain, via Wikimedia Commons.",
   "page": "https://commons.wikimedia.org/wiki/File:St._Cecilia_by_Guido_Reni.jpg"
  },
+ "christina": {
+  "src": "img/puzzles/christina.jpg",
+  "w": 960,
+  "h": 965,
+  "credit": "Carlo Dolci, St. Christina of Bolsena. National Trust. Public domain, via Wikimedia Commons.",
+  "page": ""
+ },
  "joan": {
   "src": "img/puzzles/joan.jpg",
   "w": 816,
