@@ -283,11 +283,11 @@ function viewPuzzles(sz) {
     <p class="muted small">A piece appears on each day all ${MEMBERS.length} of you pray. Pink squares are gaps: tap one to see who still needs to make it up.</p>
     ${puzzleHTML("nativity", n, famState, { clickable: true, label: "Family nativity puzzle" })}
     <div id="gapinfo" class="small" style="margin-top:10px;min-height:22px"></div>
-    <p class="tiny muted">${esc(IMAGES.nativity.credit)}</p></section>
+    <p class="tiny muted">${fam === n ? esc(IMAGES.nativity.credit) : "Finish the puzzle to find out which painting it is."}</p></section>
   <section class="card"><div class="row between"><h2>Your puzzle: ${esc(saintOf(myS).short)}</h2><b style="color:var(--gold2)">${mine} / ${n}</b></div>
     <p class="muted small">One piece for every rosary you pray. Make-up days fill in your gaps.</p>
     ${puzzleHTML(myS, n, pState(me), { label: "Your saint puzzle" })}
-    <p class="tiny muted">${esc((IMAGES[myS] || IMAGES.angel).credit)}</p></section>
+    <p class="tiny muted">${mine === n ? esc((IMAGES[myS] || IMAGES.angel).credit) : "Your painting stays a surprise until the last piece."}</p></section>
   <section class="card"><h3>Everyone's puzzles</h3><div class="thumbs" style="margin-top:10px">${MEMBERS.filter((m) => m.id !== me).map((m) => {
     const c = Object.keys(logsOf(m.id)).filter((d) => sz.days.includes(d)).length;
     return `<div class="t">${puzzleHTML(saintIdOf(m.id), n, pState(m.id), { label: `${m.name}'s puzzle` })}<div class="l">${esc(m.name)} <span class="muted">${c}/${n}</span></div></div>`;
@@ -308,7 +308,6 @@ function viewSaint(sz, id) {
   const s = SAINTS[id]; if (!s) return viewSaints(sz);
   const who = MEMBERS.filter((m) => saintIdOf(m.id) === id).map((m) => m.name);
   const nkey = K.novena + me + ":" + id; let nov = []; try { nov = JSON.parse(storage.get(nkey)) || []; } catch {}
-  const img = IMAGES[id] || IMAGES.angel;
   return `${topBar(sz)}
   <section class="card glow"><div class="portrait"><div>
       <div class="eyebrow">${who.length ? `Patron of ${esc(who.join(" & "))}` : "Patron saint"}</div>
@@ -318,7 +317,7 @@ function viewSaint(sz, id) {
     </div><div class="pm">${mascotSVG(s.mascot, "happy", 120)}</div></div>
     <nav class="toc" style="margin-top:12px"><a href="#saint-${id}" data-jump="story">Story</a><a href="#saint-${id}" data-jump="miracles">Miracles</a><a href="#saint-${id}" data-jump="patron">Patronage</a><a href="#saint-${id}" data-jump="facts">Cool facts</a><a href="#saint-${id}" data-jump="prayer">Prayer</a><a href="#saint-${id}" data-jump="novena">Novena</a></nav></section>
   <section class="card" id="j-story"><h2>Story</h2>${s.story.map((p) => `<p>${esc(p)}</p>`).join("")}
-    <img src="${img.src}" alt="${esc(s.name)}" style="width:100%;max-width:420px;display:block;margin:12px auto 4px;border-radius:12px"><p class="tiny muted" style="text-align:center">${esc(img.credit)}</p></section>
+    <p class="small muted" style="margin-top:14px">${esc(s.short)}'s painting is hidden in a puzzle. Pray your rosaries to reveal it, one piece at a time.</p></section>
   <section class="card" id="j-miracles"><h2>Miracles and wonders</h2><p class="small muted">Stories marked “legend” come down to us through tradition and can't be verified historically.</p>
     ${s.miracles.map((m) => `<div class="miracle"><h3>${esc(m.title)}${m.legend ? `<span class="tag">legend</span>` : ""}</h3><p>${esc(m.text)}</p></div>`).join("")}</section>
   <section class="card" id="j-patron"><h2>Patron of</h2><ul class="chips">${s.patronage.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></section>
