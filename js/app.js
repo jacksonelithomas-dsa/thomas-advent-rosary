@@ -86,7 +86,9 @@ function personalArt(ch, id) {
   if (have(k)) return k;
   // Later years (or a missing picture): a painting from the pool, a different one each chapter.
   if (POOL.length) return POOL[(((ch.year - 2027) * 11 + ch.index) % POOL.length + POOL.length) % POOL.length];
-  return saintIdOf(id);
+  // Otherwise another saint's painting from the Advent puzzles, a different one each chapter (never your own).
+  const own = saintIdOf(id), list = ["angel", "joseph", "michael", "teresa", "joan", "cecilia", "gemma", "christina", "vitus"].filter((k) => k !== own && IMAGES[k]);
+  return list[((ch.year - 2026) * 11 + ch.index) % list.length];
 }
 const artName = (key) => (IMAGES[key] || IMAGES.angel).credit;
 const TITLES = { advent: "Advent Rosary", christmas: "Christmas Rosary", winter: "Daily Rosary", lent: "Lenten Rosary", easter: "Easter Rosary", ordinary: "Daily Rosary" };
