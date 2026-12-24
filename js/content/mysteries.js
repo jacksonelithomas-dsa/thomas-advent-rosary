@@ -4,10 +4,10 @@
 export const MYSTERIES = {
   joyful: {
     name: "Joyful Mysteries",
-    days: "Mondays, Saturdays, and Sundays of Advent",
+    days: "Mondays and Saturdays (and Sundays in Advent and Christmastide)",
     color: "#e9c46a",
     about:
-      "The Joyful Mysteries follow the hidden years of Jesus, from the angel's message to Mary to finding the boy Jesus in the Temple. They are the Advent mysteries: God coming close, quietly, to ordinary people who said yes.",
+      "The Joyful Mysteries follow the hidden years of Jesus, from the angel's message to Mary to finding the boy Jesus in the Temple. They are the mysteries of Advent and Christmas: God coming close, quietly, to ordinary people who said yes.",
     list: [
       { title: "The Annunciation", ref: "Luke 1:26–38", fruit: "Humility",
         text: "The angel Gabriel tells Mary she will bear the Son of God, and she answers, \"Be it done to me according to thy word.\" The whole of salvation waits on one young woman's yes. Ask for the humility to say yes to what God asks of you today, even before you understand it." },
@@ -26,7 +26,7 @@ export const MYSTERIES = {
     days: "Tuesdays and Fridays",
     color: "#9b5de5",
     about:
-      "The Sorrowful Mysteries walk with Jesus through His Passion, from the garden to the Cross. In Advent they remind us why He came: the Child in the manger was born to give His life for us.",
+      "The Sorrowful Mysteries walk with Jesus through His Passion, from the garden to the Cross. They show us why He came: the Child in the manger was born to give His life for us.",
     list: [
       { title: "The Agony in the Garden", ref: "Matthew 26:36–46", fruit: "Conformity to God's will",
         text: "In Gethsemane Jesus is so distressed that His sweat becomes like drops of blood, and He prays, \"Not as I will, but as thou wilt.\" His friends fall asleep. Bring Him the thing you are most afraid of, and ask for the grace to trust the Father with it." },
@@ -42,7 +42,7 @@ export const MYSTERIES = {
   },
   glorious: {
     name: "Glorious Mysteries",
-    days: "Wednesdays (and Sundays outside Advent)",
+    days: "Wednesdays and Sundays (except in Advent and Christmastide)",
     color: "#f4a261",
     about:
       "The Glorious Mysteries celebrate the victory: the Resurrection, the gift of the Holy Spirit, and Mary's place in heaven. They show where the whole story is headed, and where we are headed too.",

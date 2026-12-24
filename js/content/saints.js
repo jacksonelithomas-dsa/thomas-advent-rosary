@@ -316,7 +316,7 @@ export const SAINTS = {
     voice: [
       "My Little Way: do small things with great love. A rosary counts!",
       "I'll let fall a shower of roses. You let fall a few Hail Marys.",
-      "My big conversion happened on Christmas. Advent is a good time for yours.",
+      "My big conversion happened on Christmas. Any day is a good day for yours.",
       "Even when I felt nothing in prayer, I kept showing up. Let's show up.",
     ],
     story: [
@@ -375,7 +375,7 @@ export const SAINTS = {
     mascot: { kind: "man", skin: "#d9a57d", hair: "#4a3322", beard: true, robe: "#7a5a2e", trim: "#3f7d4e", prop: "lily" },
     voice: [
       "I never said a single word in the Gospels. I just did what God asked. Let's do this.",
-      "I got the first Advent too: a long trip and no room at the inn. You can manage a rosary.",
+      "I had a long trip and no room at the inn, and we still made it. You can manage a rosary.",
       "A carpenter's tip: build a little every day.",
       "Mary taught me to pray. She'll teach you too.",
     ],
@@ -612,7 +612,7 @@ export const SAINTS = {
       "I've been with you since day one. Let's pray together.",
       "Fun fact: I'm assigned to you full-time. No days off. Let's not skip today either.",
       "Pick a patron saint in your profile and I'll introduce you!",
-      "Gabriel gets all the Advent attention. I'm just happy you're here.",
+      "Gabriel gets all the attention at Christmas. I'm just happy you're here.",
     ],
     story: [
       "The Church teaches that every person has a guardian angel, given by God to watch over them, from the beginning of life until death. Jesus said: \"See that you despise not one of these little ones: for I say to you, that their angels in heaven always see the face of my Father who is in heaven\" (Matthew 18:10).",
