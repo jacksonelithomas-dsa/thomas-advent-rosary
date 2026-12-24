@@ -1,8 +1,30 @@
-# Advent Rosary
+# Family Rosary
 
-A family Advent calendar for praying the rosary together. Each rosary unlocks a
-piece of your patron saint's painting, and every day the whole family prays
-unlocks a piece of the nativity.
+A rosary companion that follows the Church year. It began as a family Advent
+calendar and now keeps going all year.
+
+**Advent** is the family season. Each rosary unlocks a piece of your patron saint's
+painting, and every day the whole family prays unlocks a piece of the nativity.
+There is a family board with nudges and cheers.
+
+**The rest of the year** everyone prays at their own pace. There is no family
+puzzle or board then. Each season gets its own puzzle, from one sacred painting:
+
+- Christmas (Dec 25 – Baptism of the Lord)
+- Ordinary Time in winter
+- Lent
+- Easter (to Pentecost)
+- then one puzzle per month until the next Advent
+
+The Progress tab shows your streaks, and a trophy shelf keeps your past puzzles.
+
+Other things that change with the season:
+
+- **Mysteries.** The usual weekly order outside Advent: Glorious on Sundays.
+  Joyful on Sundays in Advent and Christmas, and Joyful through the Christmas Octave.
+- **Colours.** The angel's robe and the saints' sashes follow the liturgical colour.
+- **Make-up days.** Outside Advent you can make up a missed day for 7 days.
+- **Extras.** Feast days, a private Lenten promise, and a list of prayer intentions.
 
 ## What's in here
 
@@ -11,7 +33,10 @@ unlocks a piece of the nativity.
 | `js/config.js` | **The file you edit**: family names, saints, passcode, Firebase, test mode |
 | `js/content/saints.js` | Saint stories, miracles, patronage, facts, quotes, prayers, novenas, mascots |
 | `js/content/mysteries.js` | The 20 mysteries with Scripture, fruit, and meditation |
+| `js/calendar.js` | The Church year: seasons, chapters, feasts, which mysteries each day |
 | `js/content/verses.js` | One Douay-Rheims verse for each day of Advent |
+| `js/content/verses-year.js` | Verses for Christmas, Lent, Easter, and Ordinary Time |
+| `js/content/saints-extra.js` | More facts and quotes per saint, so they last all year |
 | `img/puzzles/` | Public-domain paintings used for the puzzles (credits are shown in the app) |
 
 ## Going live (about 20 minutes)

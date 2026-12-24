@@ -8,6 +8,8 @@
 //  • Prayers marked composed: true were written for this app in the traditional
 //    style, because no single official prayer exists. Everything else is traditional.
 
+import { EXTRA } from "./saints-extra.js";
+
 export const SAINTS = {
   // ─────────────────────────────────────────────── St. Michael
   michael: {
@@ -655,13 +657,15 @@ export const SAINT_CHOICES = ["michael", "vitus", "gemma", "cecilia", "christina
 export const saintOf = (id) => SAINTS[id] || SAINTS.angel;
 
 // Daily item: alternate facts and quotes so each day is different.
+// Facts first written for Advent, followed by the extra ones for the rest of the year.
 export function dailyItem(saintId, dayIndex) {
-  const s = saintOf(saintId);
+  const s = saintOf(saintId), x = EXTRA[saintId] || { facts: [], quotes: [] };
   const items = [];
-  const n = Math.max(s.facts.length, s.quotes.length);
+  const facts = [...s.facts, ...x.facts], quotes = [...s.quotes, ...x.quotes];
+  const n = Math.max(facts.length, quotes.length);
   for (let i = 0; i < n; i++) {
-    if (s.facts[i]) items.push({ type: "fact", text: s.facts[i] });
-    if (s.quotes[i]) items.push({ type: "quote", ...s.quotes[i] });
+    if (facts[i]) items.push({ type: "fact", text: facts[i] });
+    if (quotes[i]) items.push({ type: "quote", ...quotes[i] });
   }
   return items[dayIndex % items.length];
 }

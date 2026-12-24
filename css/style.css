@@ -259,3 +259,5 @@ input[type=text], input[type=time], input[type=date], input[type=password] { wid
   blockquote { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.dots .cell { width: 18px; height: 18px; border-radius: 5px; }
